@@ -1,0 +1,17 @@
+services:
+  ros2-dev:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: ros-project-humble:latest
+    container_name: ros2-humble-dev
+    working_dir: /workspaces/ros_project/ros2_ws
+    volumes:
+      - .:/workspaces/ros_project
+    environment:
+      - ROS_DOMAIN_ID=7
+      - RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+    stdin_open: true
+    tty: true
+    command: bash
+
